@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaBars, FaTimes, FaChevronDown } from "react-icons/fa";
+import { FaBars, FaTimes, FaChevronDown, FaChevronRight, FaTwitter, FaFacebook, FaInstagram, FaYoutube, FaLinkedin } from "react-icons/fa";
 import topLogoPath from "@assets/prime-logos/top-logo.svg";
 import whiteLogoPath from "@assets/prime-logos/white-logo.svg";
 import { services } from "../data/services";
@@ -108,82 +108,121 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Nav — dark full-screen overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 bg-[#F5F7FA] z-40 overflow-y-auto lg:hidden"
-            style={{ paddingTop: "72px" }}
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "tween", duration: 0.28 }}
+            className="fixed inset-0 z-40 lg:hidden flex flex-col"
+            style={{ background: "#0B1F3A" }}
           >
-            <div className="px-4 py-4 space-y-3">
+            {/* Header: logo + close */}
+            <div className="flex items-center justify-between px-6 pt-10 pb-8">
+              <img src={whiteLogoPath} alt="Prime Logistics" className="h-10" />
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-accent hover:text-accent transition-colors"
+                data-testid="button-mobile-nav-close"
+              >
+                <FaTimes className="w-4 h-4" />
+              </button>
+            </div>
 
-              {/* Main links row */}
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { href: "/", label: "Home", testId: "link-mobile-nav-home" },
-                  { href: "/about", label: "About", testId: "link-mobile-nav-about" },
-                  { href: "/clients", label: "Clients", testId: "link-mobile-nav-clients" },
-                  { href: "/leadership", label: "Leadership", testId: "link-mobile-nav-leadership" },
-                ].map(({ href, label, testId }) => (
+            {/* Nav links */}
+            <nav className="flex-1 overflow-y-auto border-t border-white/10">
+              {[
+                { href: "/", label: "Home" },
+                { href: "/about", label: "About" },
+                { href: "/leadership", label: "Leadership" },
+                { href: "/clients", label: "Clients" },
+                { href: "/contact", label: "Contact" },
+              ].map(({ href, label }, i) => (
+                <motion.div
+                  key={href}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 + i * 0.04, duration: 0.2 }}
+                >
                   <Link
-                    key={href}
                     href={href}
-                    className={`flex items-center justify-center py-3 rounded-lg border font-sans font-semibold text-sm transition-colors ${
-                      location === href
-                        ? "bg-primary text-white border-primary"
-                        : "bg-white text-primary border-border hover:border-accent hover:text-accent"
+                    className={`flex items-center justify-between px-6 py-4 border-b border-white/10 font-heading font-bold text-base uppercase tracking-widest transition-colors ${
+                      location === href ? "text-accent" : "text-white hover:text-accent"
                     }`}
-                    data-testid={testId}
+                    data-testid={`link-mobile-nav-${label.toLowerCase()}`}
                   >
                     {label}
+                    {location === href && <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>}
                   </Link>
-                ))}
-              </div>
+                </motion.div>
+              ))}
 
-              {/* Services section */}
-              <div className="bg-white rounded-xl border border-border overflow-hidden">
-                <Link
-                  href="/services"
-                  className="flex items-center justify-between px-4 py-3 border-b border-border"
-                  data-testid="link-mobile-nav-services"
+              {/* Services expandable */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.25, duration: 0.2 }}
+              >
+                <button
+                  onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+                  className="w-full flex items-center justify-between px-6 py-4 border-b border-white/10 font-heading font-bold text-base uppercase tracking-widest text-white hover:text-accent transition-colors"
+                  data-testid="button-mobile-nav-services-toggle"
                 >
-                  <span className="font-heading font-bold text-sm text-primary uppercase tracking-wide">All Services</span>
-                  <span className="text-[10px] font-sans text-muted-foreground bg-accent/10 text-accent px-2 py-0.5 rounded-full font-medium">7 Services</span>
-                </Link>
-                <div className="grid grid-cols-2 gap-px bg-border">
-                  {services.map((service) => (
-                    <Link
-                      key={service.slug}
-                      href={`/services/${service.slug}`}
-                      className="bg-white px-3 py-2.5 text-xs font-sans font-medium text-gray-700 hover:bg-accent/5 hover:text-accent transition-colors leading-snug"
-                      data-testid={`link-mobile-nav-service-${service.slug}`}
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+                  Services
+                  <FaChevronRight className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesDropdownOpen ? "rotate-90 text-accent" : ""}`} />
+                </button>
 
-              {/* CTA */}
+                <AnimatePresence>
+                  {servicesDropdownOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden bg-white/5"
+                    >
+                      <Link
+                        href="/services"
+                        className="flex items-center px-6 py-2.5 border-b border-white/5 text-accent font-sans font-semibold text-xs uppercase tracking-wider"
+                        data-testid="link-mobile-nav-services-all"
+                      >
+                        View All Services
+                      </Link>
+                      {services.map((service) => (
+                        <Link
+                          key={service.slug}
+                          href={`/services/${service.slug}`}
+                          className="flex items-center gap-2 px-6 py-3 border-b border-white/5 text-gray-400 hover:text-white font-sans text-sm transition-colors"
+                          data-testid={`link-mobile-nav-service-${service.slug}`}
+                        >
+                          <span className="w-1 h-1 rounded-full bg-accent/60 flex-shrink-0"></span>
+                          {service.name}
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            </nav>
+
+            {/* Bottom: CTA + social */}
+            <div className="px-6 py-6 border-t border-white/10">
               <Link
                 href="/contact"
-                className="flex items-center justify-center w-full py-3.5 bg-accent text-white rounded-lg font-sans font-bold text-sm hover:bg-accent/90 transition-colors"
+                className="block w-full text-center bg-accent text-white py-3.5 rounded font-heading font-bold text-sm uppercase tracking-wider hover:bg-accent/90 transition-colors mb-5"
                 data-testid="button-mobile-nav-quote"
               >
-                Get a Quote — Contact Us
+                Get a Quote
               </Link>
-
-              {/* Contact info */}
-              <div className="flex items-center justify-center gap-1 py-1">
-                <span className="text-xs font-sans text-muted-foreground">+966 59 347 9273</span>
-                <span className="text-muted-foreground/40 text-xs">·</span>
-                <span className="text-xs font-sans text-muted-foreground">info@primelogisticksa.com</span>
+              <div className="flex items-center justify-center gap-5">
+                {[FaTwitter, FaFacebook, FaLinkedin, FaInstagram, FaYoutube].map((Icon, i) => (
+                  <a key={i} href="#" className="text-white/40 hover:text-accent transition-colors" data-testid={`link-mobile-social-${i}`}>
+                    <Icon className="w-4 h-4" />
+                  </a>
+                ))}
               </div>
-
             </div>
           </motion.div>
         )}
