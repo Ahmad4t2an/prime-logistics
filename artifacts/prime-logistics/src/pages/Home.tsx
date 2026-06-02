@@ -24,30 +24,101 @@ export function Home() {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background" data-testid="page-home">
       
-      {/* Hero Section */}
-      <section className="relative pt-28 pb-0 lg:pt-48 lg:pb-32 overflow-hidden bg-primary text-white border-b border-primary/20">
+      {/* ── MOBILE HERO (< lg) ── truck image as full background */}
+      <section className="relative lg:hidden overflow-hidden text-white" style={{ minHeight: "100svh" }}>
+        {/* Background: truck image */}
+        <img
+          src={truckHeroImg}
+          alt="Prime Logistics Fleet"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        {/* Dark overlay — fully solid below 70% so truck's text is hidden */}
+        <div className="absolute inset-0 z-[1]" style={{ background: "linear-gradient(to bottom, rgba(11,31,58,0.88) 0%, rgba(11,31,58,0.70) 40%, rgba(11,31,58,1) 72%)" }}></div>
+
+        {/* Content */}
+        <div className="relative z-10 flex flex-col justify-center px-5 pt-28 pb-10 h-full" style={{ minHeight: "100svh" }}>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3 py-1 mb-4 self-start backdrop-blur-sm"
+          >
+            <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+            <span className="text-[10px] font-sans font-medium tracking-wider uppercase">Saudi Arabia's #1 Logistics Partner</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.5 }}
+            className="text-[2rem] leading-[1.15] font-heading font-bold mb-3"
+          >
+            Delivering Beyond Boundaries
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+            className="text-sm text-gray-300 font-sans mb-6 leading-relaxed max-w-xs"
+          >
+            End-to-end logistics across Saudi Arabia — precision, speed, and reliability from pickup to last mile.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.4 }}
+            className="flex gap-3 mb-8"
+          >
+            <Link href="/services" className="bg-accent text-white px-5 py-3 rounded font-bold font-sans text-sm text-center hover:bg-accent/90 transition-colors flex-1" data-testid="btn-hero-explore-mobile">
+              Our Services
+            </Link>
+            <Link href="/contact" className="border border-white/40 text-white px-5 py-3 rounded font-bold font-sans text-sm text-center hover:bg-white/10 transition-colors flex-1 backdrop-blur-sm" data-testid="btn-hero-quote-mobile">
+              Get a Quote
+            </Link>
+          </motion.div>
+
+          {/* Stats row */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.65, duration: 0.5 }}
+            className="grid grid-cols-4 gap-2 border-t border-white/15 pt-6"
+          >
+            {[["7+","Services"],["10+","Clients"],["24/7","Support"],["KSA","Nationwide"]].map(([val, label]) => (
+              <div key={label}>
+                <div className="text-xl font-heading font-bold text-accent">{val}</div>
+                <div className="text-[10px] font-sans text-gray-400 mt-0.5">{label}</div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── DESKTOP HERO (≥ lg) ── original layout, unchanged */}
+      <section className="relative hidden lg:block pt-48 pb-32 overflow-hidden bg-primary text-white border-b border-primary/20">
         <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-secondary/80"></div>
         
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-center">
-            
-            {/* Hero Left: Content */}
-            <div className="max-w-2xl pb-8 lg:pb-0">
-              <motion.div 
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-2 gap-8 items-center">
+            {/* Desktop Left: Content */}
+            <div className="max-w-2xl">
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="inline-flex items-center space-x-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-sm"
+                className="inline-flex items-center space-x-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6 backdrop-blur-sm"
               >
                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                <span className="text-xs font-medium font-sans tracking-wide uppercase">Saudi Arabia's #1 Logistics Partner</span>
+                <span className="text-sm font-medium font-sans tracking-wide uppercase">Saudi Arabia's #1 Logistics Partner</span>
               </motion.div>
-              
-              <motion.h1 
+
+              <motion.h1
                 variants={container}
                 initial="hidden"
                 animate="visible"
-                className="text-[1.75rem] leading-[1.2] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold mb-5"
+                className="text-6xl xl:text-7xl font-heading font-bold leading-tight mb-6"
               >
                 {letters.map((letter, index) => (
                   <motion.span variants={child} key={index} className="inline-block">
@@ -55,94 +126,47 @@ export function Home() {
                   </motion.span>
                 ))}
               </motion.h1>
-              
-              <motion.p 
+
+              <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8, duration: 0.8 }}
-                className="text-base md:text-lg text-gray-300 font-sans mb-8 max-w-xl leading-relaxed"
+                className="text-xl text-gray-300 font-sans mb-10 max-w-xl leading-relaxed"
               >
-                Precision in every package. Performance in every delivery. We power Saudi Arabia's supply chains with scalable, technology-driven logistics solutions.
+                Prime Logistics redefines supply chain excellence with precision, performance, and professionalism — from pickup to last-mile delivery across the Kingdom.
               </motion.p>
-              
-              <motion.div 
+
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1, duration: 0.5 }}
-                className="flex flex-col sm:flex-row gap-3 mb-8"
+                className="flex gap-4 mb-12"
               >
-                <Link href="/services" className="bg-accent text-white px-7 py-3.5 rounded font-bold font-sans text-center hover:bg-accent/90 transition-colors shadow-lg text-sm" data-testid="btn-hero-explore">
+                <Link href="/services" className="bg-accent text-white px-8 py-4 rounded font-bold font-sans text-center hover:bg-accent/90 transition-colors shadow-lg" data-testid="btn-hero-explore">
                   Explore Services
                 </Link>
-                <Link href="/contact" className="bg-transparent border border-white/30 text-white px-7 py-3.5 rounded font-bold font-sans text-center hover:bg-white/10 transition-colors backdrop-blur-sm text-sm" data-testid="btn-hero-quote">
+                <Link href="/contact" className="bg-transparent border border-white/30 text-white px-8 py-4 rounded font-bold font-sans text-center hover:bg-white/10 transition-colors backdrop-blur-sm" data-testid="btn-hero-quote">
                   Get a Quote
                 </Link>
               </motion.div>
-              
-              {/* Stats Row */}
-              <motion.div 
+
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.8 }}
-                className="grid grid-cols-4 gap-3 border-t border-white/10 pt-6"
+                className="grid grid-cols-4 gap-6 border-t border-white/10 pt-8"
               >
-                <div>
-                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">7+</h4>
-                  <p className="text-xs font-sans text-gray-400">Services</p>
-                </div>
-                <div>
-                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">10+</h4>
-                  <p className="text-xs font-sans text-gray-400">Clients</p>
-                </div>
-                <div>
-                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">24/7</h4>
-                  <p className="text-xs font-sans text-gray-400">Support</p>
-                </div>
-                <div>
-                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">KSA</h4>
-                  <p className="text-xs font-sans text-gray-400">Nationwide</p>
-                </div>
+                {[["7+","Core Services"],["10+","Enterprise Clients"],["24/7","Support Center"],["KSA","Nationwide"]].map(([val, label]) => (
+                  <div key={label}>
+                    <h4 className="text-3xl font-heading font-bold text-accent mb-1">{val}</h4>
+                    <p className="text-sm font-sans text-gray-400">{label}</p>
+                  </div>
+                ))}
               </motion.div>
             </div>
-            
-            {/* Hero Right: Truck image on mobile, 3D cube on desktop */}
 
-            {/* Mobile truck image — full width, flush to bottom */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-              className="block lg:hidden relative w-full"
-            >
-              <div className="relative rounded-t-2xl overflow-hidden">
-                <img
-                  src={truckHeroImg}
-                  alt="Prime Logistics Fleet"
-                  className="w-full object-cover object-center"
-                  style={{ maxHeight: "260px" }}
-                />
-                {/* Overlay gradient fading top to transparent */}
-                <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-transparent to-transparent"></div>
-                {/* Stats badges over image */}
-                <div className="absolute bottom-3 left-3 bg-primary/80 backdrop-blur-md border border-white/20 px-3 py-2 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <FaTruck className="text-accent text-sm" />
-                    <span className="font-sans font-medium text-xs text-white">Active Fleet</span>
-                  </div>
-                  <span className="font-heading font-bold text-lg text-white">250+ Trucks</span>
-                </div>
-                <div className="absolute bottom-3 right-3 bg-primary/80 backdrop-blur-md border border-white/20 px-3 py-2 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <FaCheckCircle className="text-green-400 text-sm" />
-                    <span className="font-sans font-medium text-xs text-white">On-Time Rate</span>
-                  </div>
-                  <span className="font-heading font-bold text-lg text-white">99.8%</span>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Desktop 3D cube */}
-            <div className="hidden lg:flex justify-center items-center h-[500px] relative">
+            {/* Desktop Right: 3D cube */}
+            <div className="flex justify-center items-center h-[500px] relative">
               <div className="w-64 h-64 relative" style={{ perspective: "800px", transformStyle: "preserve-3d" }}>
                 
                 {/* Rotating Cube */}
