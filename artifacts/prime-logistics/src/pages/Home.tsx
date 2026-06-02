@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { FaTruck, FaWarehouse, FaBoxes, FaThermometerHalf, FaBox, FaLayerGroup, FaCheckCircle, FaGlobeAmericas, FaClock, FaShieldAlt } from "react-icons/fa";
+import { FaTruck, FaWarehouse, FaBoxes, FaThermometerHalf, FaBox, FaLayerGroup, FaCheckCircle, FaGlobeAmericas, FaClock, FaShieldAlt, FaArrowRight, FaPhone } from "react-icons/fa";
 import { AnimatedSection } from "../components/AnimatedSection";
 import { services } from "../data/services";
 import truckHeroImg from "@assets/image_1780378530257.png";
@@ -178,35 +178,30 @@ export function Home() {
                   className="w-full h-full absolute"
                   style={{ transformStyle: "preserve-3d", animation: "rotateCube 18s linear infinite" }}
                 >
-                  {/* Each face: truck image bg + dark tinted overlay + label */}
+                  {/* Each face: unique logistics photo, no text */}
                   {[
-                    { label: "3PL Logistics",    sub: "End-to-end supply chain", transform: "translateZ(144px)",                    tint: "rgba(11,31,58,0.55)" },
-                    { label: "Warehousing",       sub: "Secure & smart storage",  transform: "rotateY(180deg) translateZ(144px)",   tint: "rgba(11,31,58,0.60)" },
-                    { label: "Transportation",    sub: "Nationwide GPS fleet",     transform: "rotateY(90deg) translateZ(144px)",    tint: "rgba(11,31,58,0.55)" },
-                    { label: "Cold Chain",        sub: "Temp-controlled logistics",transform: "rotateY(-90deg) translateZ(144px)",  tint: "rgba(11,31,58,0.60)" },
-                    { label: "Packaging",         sub: "Custom pack solutions",    transform: "rotateX(90deg) translateZ(144px)",    tint: "rgba(11,31,58,0.55)" },
-                    { label: "Pick & Pack",       sub: "Zero-error fulfillment",   transform: "rotateX(-90deg) translateZ(144px)",  tint: "rgba(11,31,58,0.60)" },
-                  ].map(({ label, sub, transform, tint }) => (
+                    { img: "/cube-faces/face1.jpg", transform: "translateZ(144px)" },
+                    { img: "/cube-faces/face2.jpg", transform: "rotateY(180deg) translateZ(144px)" },
+                    { img: "/cube-faces/face3.jpg", transform: "rotateY(90deg) translateZ(144px)" },
+                    { img: "/cube-faces/face4.jpg", transform: "rotateY(-90deg) translateZ(144px)" },
+                    { img: "/cube-faces/face5.jpg", transform: "rotateX(90deg) translateZ(144px)" },
+                    { img: "/cube-faces/face6.jpg", transform: "rotateX(-90deg) translateZ(144px)" },
+                  ].map(({ img, transform }, i) => (
                     <div
-                      key={label}
+                      key={i}
                       className="absolute inset-0 overflow-hidden"
                       style={{
                         transform,
-                        border: "2px solid rgba(200,146,42,0.55)",
-                        backgroundImage: `url(${truckHeroImg})`,
+                        border: "2px solid rgba(200,146,42,0.6)",
+                        backgroundImage: `url(${img})`,
                         backgroundSize: "cover",
                         backgroundPosition: "center",
                       }}
                     >
-                      {/* Tinted overlay */}
-                      <div className="absolute inset-0" style={{ background: tint }}></div>
-                      {/* Gold accent line at bottom */}
-                      <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: "rgba(200,146,42,0.8)" }}></div>
-                      {/* Content */}
-                      <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-                        <span className="font-heading font-bold text-white text-lg leading-tight drop-shadow-lg">{label}</span>
-                        <span className="font-sans text-[11px] text-white/70 mt-1 leading-tight">{sub}</span>
-                      </div>
+                      {/* Subtle vignette so edges blend nicely */}
+                      <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(11,31,58,0.12) 0%, transparent 50%, rgba(11,31,58,0.22) 100%)" }}></div>
+                      {/* Gold bottom accent stripe */}
+                      <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: "rgba(200,146,42,0.85)" }}></div>
                     </div>
                   ))}
                 </div>
@@ -364,22 +359,83 @@ export function Home() {
       </section>
 
       {/* CTA Banner */}
-      <section className="py-24 bg-accent relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30"></div>
-        <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
-          <AnimatedSection>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6">Let's Connect and Simplify Your Logistics</h2>
-            <p className="text-xl text-primary font-sans font-medium mb-10 max-w-2xl mx-auto">Ready to experience logistics done right? Reach out to our team today for a comprehensive consultation.</p>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-              <Link href="/contact" className="px-8 py-4 bg-primary text-white font-sans font-bold rounded shadow-xl hover:bg-primary/90 transition-colors w-full sm:w-auto" data-testid="btn-cta-contact">
-                Contact Us
-              </Link>
-              <a href="tel:+966593479273" className="text-white font-heading font-bold text-2xl hover:text-primary transition-colors flex items-center" data-testid="link-cta-phone">
-                <span className="text-sm uppercase tracking-wider font-sans font-medium mr-3">Call Us:</span> +966 59 347 9273
-              </a>
-            </div>
-          </AnimatedSection>
+      <section className="relative overflow-hidden">
+        {/* Background: full truck image */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(/cube-faces/face1.jpg)`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        ></div>
+        {/* Dark gradient overlay — heavier on left for text, lighter on right */}
+        <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, rgba(11,31,58,0.96) 0%, rgba(11,31,58,0.88) 45%, rgba(11,31,58,0.55) 100%)" }}></div>
+        {/* Gold top border */}
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-accent"></div>
+
+        <div className="relative z-10 container mx-auto px-4 md:px-6 py-24 lg:py-32">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left: copy */}
+            <AnimatedSection>
+              <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 rounded-full px-4 py-1.5 mb-6">
+                <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                <span className="font-sans text-xs font-semibold text-accent uppercase tracking-widest">Ready to Ship?</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
+                Let's Simplify<br />
+                <span className="text-accent">Your Logistics.</span>
+              </h2>
+              <p className="text-lg text-white/70 font-sans leading-relaxed max-w-lg mb-10">
+                From first mile to last mile — our team is ready to build a custom logistics plan for your business across the Kingdom.
+              </p>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-3 px-8 py-4 bg-accent text-white font-sans font-bold rounded-lg shadow-2xl hover:bg-accent/90 transition-all duration-200 hover:scale-105"
+                  data-testid="btn-cta-contact"
+                >
+                  Get a Free Quote
+                  <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <a
+                  href="tel:+966593479273"
+                  className="inline-flex items-center gap-3 text-white/80 hover:text-white transition-colors font-sans"
+                  data-testid="link-cta-phone"
+                >
+                  <div className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center bg-white/10 backdrop-blur-sm">
+                    <FaPhone className="text-accent text-sm" />
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-widest text-white/50 leading-none mb-0.5">Call Us Now</div>
+                    <div className="font-heading font-bold text-lg">+966 59 347 9273</div>
+                  </div>
+                </a>
+              </div>
+            </AnimatedSection>
+
+            {/* Right: stat boxes */}
+            <AnimatedSection delay={0.2}>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { value: "99.8%", label: "On-Time Delivery", icon: <FaCheckCircle className="text-green-400" /> },
+                  { value: "250+", label: "Active Trucks",     icon: <FaTruck className="text-accent" /> },
+                  { value: "10+", label: "Years Experience",   icon: <FaShieldAlt className="text-blue-400" /> },
+                  { value: "KSA", label: "Nationwide Coverage", icon: <FaGlobeAmericas className="text-accent" /> },
+                ].map(({ value, label, icon }) => (
+                  <div key={label} className="bg-white/8 backdrop-blur-md border border-white/15 rounded-2xl p-6 hover:bg-white/12 transition-colors">
+                    <div className="text-2xl mb-3">{icon}</div>
+                    <div className="font-heading font-bold text-3xl text-white mb-1">{value}</div>
+                    <div className="font-sans text-xs text-white/60 uppercase tracking-wider">{label}</div>
+                  </div>
+                ))}
+              </div>
+            </AnimatedSection>
+          </div>
         </div>
+
+        {/* Gold bottom border */}
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-accent/60"></div>
       </section>
 
     </div>
