@@ -1,0 +1,336 @@
+# Prime Logistics — Full Website Build Prompt
+
+---
+
+## MASTER PROMPT (Copy everything below this line)
+
+---
+
+Build a **complete, fully functional, multi-page React website** for **Prime Logistics** — a professional logistics company based in Riyadh, Saudi Arabia. The website must be production-ready, visually stunning, with smooth animations, 3D effects, and pixel-perfect design. Every page must be fully built — no placeholders, no dummy text.
+
+---
+
+## LOGO & BRANDING
+
+Use the actual logo from this URL in the navbar and footer:
+- Top (dark bg): `https://www.primelogisticksa.com/assets/images/white-logo.svg`
+- Dark (light bg): `https://www.primelogisticksa.com/assets/images/top-logo.svg`
+
+**Color Scheme** — Extract from logo and apply consistently:
+- Primary: Deep Navy `#0B1F3A`
+- Secondary: Royal Blue `#1B4B8A`
+- Accent Gold: `#C8922A`
+- Light Background: `#F5F7FA`
+- White: `#FFFFFF`
+- Text Dark: `#1A2332`
+- Text Muted: `#5A6B7E`
+- Border: `#DDE3EC`
+- Success Green: `#1A8C5B`
+
+**Typography:**
+- Headings: `Syne` (Google Font) — weights 700, 800
+- Body: `DM Sans` (Google Font) — weights 300, 400, 500
+
+---
+
+## TECH STACK
+
+- React 18 (with React Router DOM v6 for routing)
+- Tailwind CSS (for utility styling)
+- Framer Motion (for all animations)
+- Three.js OR React Three Fiber (for 3D elements)
+- React Icons (for icon library)
+- EmailJS or Formspree (for contact form)
+- Vite (as build tool)
+
+---
+
+## PAGES — BUILD ALL OF THESE
+
+### 1. HOME PAGE (`/`)
+
+**Navbar (sticky, glassmorphism on scroll):**
+- Logo (left) — use actual SVG logo
+- Navigation links: Home, About, Services (dropdown), Clients, Contact
+- CTA Button: "Get a Quote" → links to /contact
+- Mobile hamburger menu with smooth slide animation
+- On scroll: background becomes white with shadow
+
+**Hero Section:**
+- Left: Badge "Saudi Arabia's #1 Logistics Partner" with animated pulse dot
+- H1: "Delivering Beyond Boundaries" — animate letter by letter (stagger)
+- Subtext: "Prime Logistics redefines supply chain excellence with precision, performance, and professionalism — from pickup to last-mile delivery across the Kingdom."
+- Two buttons: "Explore Services" + "Get a Quote"
+- Stats row: "7+ Services | 10+ Clients | 24/7 Support | KSA Nationwide"
+- Right: 3D rotating cube using Three.js/CSS3D — each face shows service name, surrounded by orbiting rings and floating UI cards
+
+**Services Section:**
+- Section tag: "What We Do"
+- H2: "Precision in Every Package. Performance in Every Delivery."
+- 7 service cards in grid — each with icon, title, short description, tag pills, hover lift + glow effect
+- Click on card → go to /services/[slug]
+
+**Why Choose Us Section:**
+- Dark navy background
+- H2: "Built for Speed. Driven by Commitment."
+- 8 feature cards with icon, title, description
+- Animated entrance on scroll (Framer Motion)
+
+**Vision/Mission Strip:**
+- Full-width section
+- Three columns: Vision | Mission | Core Values
+- Animated counter numbers
+
+**CTA Banner:**
+- "Let's Connect and Simplify Your Logistics"
+- Phone: +966 59 347 9273
+- Button: "Contact Us"
+
+---
+
+### 2. ABOUT PAGE (`/about`)
+
+**Inner Hero:**
+- Dark navy gradient background
+- Breadcrumb: Home > About Us
+- H1: "About Prime Logistics"
+- Subtext
+
+**About Section:**
+- Left: Full content text
+- Right: 3D animated card (CSS perspective transform + float animation) showing company stats with animated progress bars
+
+**Content:**
+"Prime Logistics is a trusted name in the logistics industry, offering comprehensive solutions across the supply chain spectrum. Our team brings years of expertise, strong regional knowledge, and a relentless commitment to excellence. We specialize in streamlining the complexities of logistics through technology-enabled systems and a customer-centric approach. Our focus remains on delivering reliability, agility, and performance that exceed client expectations. From pickup to last-mile delivery, our services are powered by real-time tracking, climate-controlled warehousing, and a responsive operations team, ensuring transparency and trust at every step."
+
+**Stats (animated count-up on scroll):**
+- Years of Success
+- Satisfied Clients
+- Projects Completed
+- Professional Team Members
+
+**Vision / Mission / Core Values Section:**
+6 cards grid:
+1. Vision: "To become the region's most trusted and innovative logistics partner, delivering value through sustainable, efficient, and client-focused supply chain solutions."
+2. Mission: "To provide end-to-end logistics services that exceed customer expectations, powered by innovation, operational excellence, and dedicated customer support."
+3. Agility in Motion: "We adapt quickly to dynamic market demands, offering flexible solutions without compromising efficiency or quality."
+4. Data-Driven Decisions: "Every move we make is backed by insights, analytics, and real-time data — ensuring smarter logistics every step of the way."
+5. Sustainability First: "We integrate eco-conscious practices in our transport and warehousing, aiming for greener logistics that support a sustainable future."
+6. Partnership Mindset: "We don't just serve clients — we build long-term alliances by aligning our success with theirs."
+
+---
+
+### 3. LEADERSHIP TEAM PAGE (`/leadership`)
+
+**Inner Hero:**
+- Breadcrumb: Home > Leadership Team
+- H1: "Leadership Team"
+
+**CEO's Message Card:**
+- Large quote icon
+- Full message: "At Prime Logistics, we are driven by a commitment to precision, speed, and reliability. Since our inception, our mission has been to build a logistics company that redefines supply chain solutions in Saudi Arabia. With a deep understanding of the region's growing logistical demands, we have worked diligently to develop robust infrastructure, advanced systems, and a customer-centric mindset that ensures seamless execution across every service we offer. Our success is built on trust, innovation, and partnerships. We continuously strive to enhance our operations through smart technologies, sustainable practices, and a dedicated team that reflects the core values of our brand. As we move forward, Prime Logistics will remain at the forefront of logistics excellence, ready to empower businesses and support the Kingdom's Vision 2030 goals with unmatched logistics expertise."
+- Role badge: "Chief Executive Officer"
+- Avatar with initials "CEO"
+
+**General Manager's Message Card:**
+- Full message: "At Prime Logistics, we believe that exceptional service is born from a culture of accountability, innovation, and teamwork. Our role as a trusted logistics partner goes beyond transportation – we provide tailored solutions that support growth, minimize delays, and deliver operational clarity. Each day, our teams work to ensure that every delivery meets the highest standards of efficiency, safety, and professionalism. Our journey has been shaped by determination and guided by a clear vision: to become a leading logistics force in the region. With a dynamic range of services including freight forwarding, warehousing, customs clearance, and transport solutions, we're not just moving goods – we're moving businesses forward. We thank our clients and partners for their continued trust, and we remain committed to exceeding expectations at every step."
+- Role badge: "General Manager"
+- Avatar with initials "GM"
+
+---
+
+### 4. SERVICES PAGE (`/services`)
+
+**Inner Hero:**
+- Breadcrumb: Home > Services
+- H1: "Our Services"
+- Subtext: "Comprehensive logistics solutions designed to drive efficiency, reduce costs, and accelerate your business growth."
+
+**Services Grid (7 cards):**
+All 7 service cards with hover animation, click → go to detail page
+
+---
+
+### 5. SERVICE DETAIL PAGES (`/services/[slug]`) — ALL 7
+
+Build individual detail pages for each service. Each page has:
+- Inner hero with service name
+- Breadcrumb: Home > Services > [Service Name]
+- Two-column layout: content left, visual right
+- "Includes" bullet list
+- "Why Choose This Service" cards
+- Contact CTA
+
+**Service 1: 3PL – Third-Party Logistics** (slug: `3pl-third-party-logistics`)
+Description: "At Prime Logistics, our 3PL services are designed to be the intelligent backbone of your supply chain. We handle the entire logistics process—warehousing, inventory management, order fulfillment, transportation, and returns—so you can focus on growing your business. Our integrated systems ensure real-time tracking, optimized routing, and seamless coordination from origin to delivery. By acting as a strategic logistics partner, we help companies reduce costs, eliminate inefficiencies, and accelerate order-to-delivery cycles without compromising on quality or control. Whether you operate in retail, e-commerce, pharmaceuticals, or industrial sectors, we tailor our 3PL solutions to meet your specific needs."
+Includes: Warehousing & Storage | Inventory Management | Order Fulfillment | Freight Forwarding | Transportation & Distribution | Reverse Logistics & Returns Management
+
+**Service 2: 2PL – Second-Party Logistics** (slug: `2pl-second-party-logistics`)
+Description: "Our 2PL services provide direct carrier partnerships offering dedicated transport lanes, flexible scheduling, and cost-efficient delivery solutions across Saudi Arabia. We manage driver compliance, route optimization, and real-time tracking so you get full control without fleet ownership."
+Includes: Dedicated Transport Lanes | Fleet Management | Route Optimization | Scheduled Pickups | GPS Tracking | Driver Compliance
+
+**Service 3: Temperature Control Storage** (slug: `temperature-control-storage`)
+Description: "Prime Logistics operates state-of-the-art climate-controlled storage facilities for pharmaceuticals, food products, cosmetics, and other temperature-sensitive cargo. Our cold chain solutions ensure uninterrupted temperature maintenance from inbound receiving to final delivery — with continuous monitoring, compliance documentation, and rapid response protocols."
+Includes: Pharmaceutical-Grade Cold Rooms | Food Grade Refrigeration | Continuous Monitoring | Compliance Documentation | Cold Chain Transportation | Emergency Response
+
+**Service 4: Transportation** (slug: `transportation`)
+Description: "Our transportation network covers every corner of Saudi Arabia with a modern GPS-tracked fleet. We offer FTL, LTL, express, and scheduled delivery options. Every shipment is tracked in real-time with proof of delivery and full documentation."
+Includes: Full-Truckload (FTL) | Less-Than-Truckload (LTL) | Cross-Kingdom Freight | Same-Day Express | GPS Tracking | Proof of Delivery
+
+**Service 5: Packaging** (slug: `packaging`)
+Description: "Our packaging team designs and executes custom solutions that protect your goods in transit while reinforcing your brand identity. We serve FMCG, industrial, pharmaceutical, and e-commerce sectors with retail-ready and heavy-duty options."
+Includes: Custom Box Design & Printing | Retail-Ready Packaging | E-commerce Packaging | Industrial Wrapping | Void Fill & Cushioning | Kitting & Assembly
+
+**Service 6: Warehousing** (slug: `warehousing`)
+Description: "Our warehousing services are engineered to provide maximum control, efficiency, and security for your inventory. Prime Logistics operates strategically located storage facilities equipped with modern infrastructure, inventory management systems, and 24/7 surveillance. With flexible storage options—racked, bulk, temperature-controlled, or specialized zones—we accommodate a variety of product types and sizes while ensuring quick accessibility and accurate inventory tracking. We go beyond basic storage by offering real-time stock visibility, order picking, cross-docking, returns management, and seasonal scalability. Our systems are integrated with warehouse management software (WMS) to automate inventory movements and reduce errors."
+Includes: Racked & Bulk Storage | Temperature Zones | WMS Integration | 24/7 Security & CCTV | Cross-Docking | Returns Management
+
+**Service 7: Pick and Pack Services** (slug: `pick-and-pack-services`)
+Description: "Our pick and pack operations are built for precision and speed. Whether you're an e-commerce brand shipping hundreds of daily orders or a B2B supplier managing large accounts, we handle every order with care — integrated with your inventory system for zero-error fulfillment."
+Includes: Single & Multi-Item Picking | Custom Pack Configurations | Barcode Scanning | Kitting & Bundling | Label Printing | Same-Day Dispatch
+
+---
+
+### 6. CLIENTS PAGE (`/clients`)
+
+**Inner Hero:**
+- H1: "Our Clients"
+- Subtext: "Trusted by leading businesses across Saudi Arabia."
+
+**Clients Grid:**
+- 10 client logo cards (use placeholder boxes since actual logo images are at `/assets/images/client/1.jpg` through `10.jpg` on the old site — use `https://www.primelogisticksa.com/assets/images/client/1.jpg` etc. as img src)
+- Hover effect: scale up, border glow
+- Layout: 5 columns on desktop, 2 on mobile
+
+**CTA Section:**
+- "Ready to Join Our Client Family?"
+- Button: "Get a Free Consultation" → /contact
+
+---
+
+### 7. CONTACT PAGE (`/contact`)
+
+**Inner Hero:**
+- H1: "Let's Connect"
+- Subtext: "Reach out to simplify your logistics — we respond within 24 hours."
+
+**Two Column Layout:**
+
+Left — Contact Info:
+- 📍 Istanbul Street Suly, Riyadh, Saudi Arabia
+- 📞 +966 59 347 9273
+- ✉️ info@primelogisticksa.com
+- 🕐 24/7 Support Center
+
+Right — Contact Form (fully working):
+Fields: Full Name | Email | Phone | Company | Service Needed (dropdown with all 7 services) | Message
+- Validation on all fields
+- On submit: show success toast notification
+- Service dropdown options: 3PL, 2PL, Temperature Control, Transportation, Packaging, Warehousing, Pick & Pack, General Inquiry
+
+---
+
+## SHARED COMPONENTS (Used on every page)
+
+**Navbar:**
+- Logo left, links center, CTA right
+- Services dropdown with all 7 services listed
+- Active page highlight
+- Mobile responsive hamburger
+
+**Footer:**
+- 4 columns: Company info + logo | Quick Links | Services | Contact
+- Company: "Prime Logistics — Redefining logistics with precision, performance, and professionalism."
+- Address: Istanbul Street Suly, Riyadh, Saudi Arabia
+- Phone: +966 59 347 9273
+- Email: info@primelogisticksa.com
+- Copyright: © 2025 Prime Logistics. All Rights Reserved.
+- Bottom bar with social icons (placeholder)
+
+**Scroll-to-top button** (appears after 300px scroll)
+
+---
+
+## ANIMATIONS (Framer Motion — Required)
+
+- Page transitions: fade + slide up on route change
+- Hero H1: staggered letter animation
+- Service cards: stagger entrance from bottom on scroll
+- Stats: count-up animation when in viewport
+- 3D cube: continuous CSS 3D rotation with orbit rings
+- Floating cards: CSS keyframe float up/down
+- Navbar: shrink on scroll + glassmorphism blur
+- Buttons: scale + shadow on hover
+- Cards: translateY(-6px) + box-shadow on hover
+- Section reveals: IntersectionObserver fade-in from bottom
+
+---
+
+## RESPONSIVE DESIGN
+
+- Desktop: 1200px max-width centered
+- Tablet: 768px — 2 column grids
+- Mobile: 375px — 1 column, hamburger menu, hidden 3D elements
+
+---
+
+## SEO & META
+
+Each page should have:
+- `<title>` tag with page name
+- Meta description
+- OG tags for social sharing
+
+---
+
+## FILE STRUCTURE
+
+```
+prime-logistics/
+├── public/
+│   └── favicon.ico
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── ScrollToTop.jsx
+│   │   ├── ServiceCard.jsx
+│   │   ├── AnimatedSection.jsx
+│   │   └── HeroCube3D.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── About.jsx
+│   │   ├── Leadership.jsx
+│   │   ├── Services.jsx
+│   │   ├── ServiceDetail.jsx
+│   │   ├── Clients.jsx
+│   │   └── Contact.jsx
+│   ├── data/
+│   │   └── services.js  (all service data)
+│   ├── styles/
+│   │   └── globals.css
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── tailwind.config.js
+├── vite.config.js
+└── package.json
+```
+
+---
+
+## QUALITY REQUIREMENTS
+
+- Zero errors in console
+- All links and routes working
+- Mobile fully responsive
+- Animations smooth (60fps)
+- No lorem ipsum — all real content from above
+- All 7 service detail pages fully built
+- Form validation working
+- Logo images loading from actual URLs
+- Color scheme consistent across all pages
+
+---
+
+## END OF PROMPT

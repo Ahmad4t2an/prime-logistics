@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Prime Logistics"
+version = "1.0.0"
+id = "artifacts/prime-logistics"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26063
+
+[services.development]
+run = "pnpm --filter @workspace/prime-logistics run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/prime-logistics", "run", "build" ]
+publicDir = "artifacts/prime-logistics/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26063"
+BASE_PATH = "/"
