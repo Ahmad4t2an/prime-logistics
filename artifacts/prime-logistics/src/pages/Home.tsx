@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { FaTruck, FaWarehouse, FaBoxes, FaThermometerHalf, FaBox, FaLayerGroup, FaCheckCircle, FaGlobeAmericas, FaClock, FaShieldAlt } from "react-icons/fa";
 import { AnimatedSection } from "../components/AnimatedSection";
 import { services } from "../data/services";
+import truckHeroImg from "@assets/image_1780378530257.png";
 
 export function Home() {
   const letters = "Delivering Beyond Boundaries".split("");
@@ -24,30 +25,29 @@ export function Home() {
     <div className="min-h-[100dvh] flex flex-col bg-background" data-testid="page-home">
       
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-primary text-white border-b border-primary/20">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1586528116311-ad8ed7c663b0?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/80"></div>
+      <section className="relative pt-28 pb-0 lg:pt-48 lg:pb-32 overflow-hidden bg-primary text-white border-b border-primary/20">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-secondary/80"></div>
         
         <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-center">
             
             {/* Hero Left: Content */}
-            <div className="max-w-2xl">
+            <div className="max-w-2xl pb-8 lg:pb-0">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="inline-flex items-center space-x-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6 backdrop-blur-sm"
+                className="inline-flex items-center space-x-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-sm"
               >
                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                <span className="text-xs md:text-sm font-medium font-sans tracking-wide uppercase">Saudi Arabia's #1 Logistics Partner</span>
+                <span className="text-xs font-medium font-sans tracking-wide uppercase">Saudi Arabia's #1 Logistics Partner</span>
               </motion.div>
               
               <motion.h1 
                 variants={container}
                 initial="hidden"
                 animate="visible"
-                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold leading-tight mb-6"
+                className="text-[1.75rem] leading-[1.2] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold mb-5"
               >
                 {letters.map((letter, index) => (
                   <motion.span variants={child} key={index} className="inline-block">
@@ -60,7 +60,7 @@ export function Home() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8, duration: 0.8 }}
-                className="text-lg md:text-xl text-gray-300 font-sans mb-10 max-w-xl leading-relaxed"
+                className="text-base md:text-lg text-gray-300 font-sans mb-8 max-w-xl leading-relaxed"
               >
                 Precision in every package. Performance in every delivery. We power Saudi Arabia's supply chains with scalable, technology-driven logistics solutions.
               </motion.p>
@@ -69,12 +69,12 @@ export function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1, duration: 0.5 }}
-                className="flex flex-col sm:flex-row gap-4 mb-12"
+                className="flex flex-col sm:flex-row gap-3 mb-8"
               >
-                <Link href="/services" className="bg-accent text-white px-8 py-4 rounded font-bold font-sans text-center hover:bg-accent/90 transition-colors shadow-lg" data-testid="btn-hero-explore">
+                <Link href="/services" className="bg-accent text-white px-7 py-3.5 rounded font-bold font-sans text-center hover:bg-accent/90 transition-colors shadow-lg text-sm" data-testid="btn-hero-explore">
                   Explore Services
                 </Link>
-                <Link href="/contact" className="bg-transparent border border-white/30 text-white px-8 py-4 rounded font-bold font-sans text-center hover:bg-white/10 transition-colors backdrop-blur-sm" data-testid="btn-hero-quote">
+                <Link href="/contact" className="bg-transparent border border-white/30 text-white px-7 py-3.5 rounded font-bold font-sans text-center hover:bg-white/10 transition-colors backdrop-blur-sm text-sm" data-testid="btn-hero-quote">
                   Get a Quote
                 </Link>
               </motion.div>
@@ -84,45 +84,74 @@ export function Home() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.8 }}
-                className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-8"
+                className="grid grid-cols-4 gap-3 border-t border-white/10 pt-6"
               >
                 <div>
-                  <h4 className="text-3xl font-heading font-bold text-accent mb-1">7+</h4>
-                  <p className="text-sm font-sans text-gray-400">Core Services</p>
+                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">7+</h4>
+                  <p className="text-xs font-sans text-gray-400">Services</p>
                 </div>
                 <div>
-                  <h4 className="text-3xl font-heading font-bold text-accent mb-1">10+</h4>
-                  <p className="text-sm font-sans text-gray-400">Enterprise Clients</p>
+                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">10+</h4>
+                  <p className="text-xs font-sans text-gray-400">Clients</p>
                 </div>
                 <div>
-                  <h4 className="text-3xl font-heading font-bold text-accent mb-1">24/7</h4>
-                  <p className="text-sm font-sans text-gray-400">Support Center</p>
+                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">24/7</h4>
+                  <p className="text-xs font-sans text-gray-400">Support</p>
                 </div>
                 <div>
-                  <h4 className="text-3xl font-heading font-bold text-accent mb-1">KSA</h4>
-                  <p className="text-sm font-sans text-gray-400">Nationwide</p>
+                  <h4 className="text-2xl font-heading font-bold text-accent mb-0.5">KSA</h4>
+                  <p className="text-xs font-sans text-gray-400">Nationwide</p>
                 </div>
               </motion.div>
             </div>
             
-            {/* Hero Right: 3D Animation */}
+            {/* Hero Right: Truck image on mobile, 3D cube on desktop */}
+
+            {/* Mobile truck image — full width, flush to bottom */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="block lg:hidden relative w-full"
+            >
+              <div className="relative rounded-t-2xl overflow-hidden">
+                <img
+                  src={truckHeroImg}
+                  alt="Prime Logistics Fleet"
+                  className="w-full object-cover object-center"
+                  style={{ maxHeight: "260px" }}
+                />
+                {/* Overlay gradient fading top to transparent */}
+                <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-transparent to-transparent"></div>
+                {/* Stats badges over image */}
+                <div className="absolute bottom-3 left-3 bg-primary/80 backdrop-blur-md border border-white/20 px-3 py-2 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <FaTruck className="text-accent text-sm" />
+                    <span className="font-sans font-medium text-xs text-white">Active Fleet</span>
+                  </div>
+                  <span className="font-heading font-bold text-lg text-white">250+ Trucks</span>
+                </div>
+                <div className="absolute bottom-3 right-3 bg-primary/80 backdrop-blur-md border border-white/20 px-3 py-2 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <FaCheckCircle className="text-green-400 text-sm" />
+                    <span className="font-sans font-medium text-xs text-white">On-Time Rate</span>
+                  </div>
+                  <span className="font-heading font-bold text-lg text-white">99.8%</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Desktop 3D cube */}
             <div className="hidden lg:flex justify-center items-center h-[500px] relative">
-              {/* 3D Scene Container */}
               <div className="w-64 h-64 relative" style={{ perspective: "800px", transformStyle: "preserve-3d" }}>
                 
                 {/* Rotating Cube */}
                 <div className="w-full h-full absolute" style={{ transformStyle: "preserve-3d", animation: "rotateCube 15s linear infinite" }}>
-                  {/* Front */}
                   <div className="absolute inset-0 bg-secondary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "translateZ(128px)" }}>3PL</div>
-                  {/* Back */}
                   <div className="absolute inset-0 bg-primary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateY(180deg) translateZ(128px)" }}>Warehousing</div>
-                  {/* Right */}
                   <div className="absolute inset-0 bg-secondary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateY(90deg) translateZ(128px)" }}>Transport</div>
-                  {/* Left */}
                   <div className="absolute inset-0 bg-primary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateY(-90deg) translateZ(128px)" }}>Cold Chain</div>
-                  {/* Top */}
                   <div className="absolute inset-0 bg-secondary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateX(90deg) translateZ(128px)" }}>Packaging</div>
-                  {/* Bottom */}
                   <div className="absolute inset-0 bg-primary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateX(-90deg) translateZ(128px)" }}>Fulfillment</div>
                 </div>
 
