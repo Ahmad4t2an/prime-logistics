@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "S_wLZYk5fExIF2dBRTmif"
+uri = "file://prime-logistics-site.tar.gz"
+type = "unspecified"
+title = "Prime Logistics — Full Source Code"

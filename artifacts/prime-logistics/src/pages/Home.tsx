@@ -6,7 +6,7 @@ import { services } from "../data/services";
 import truckHeroImg from "@assets/image_1780378530257.png";
 
 export function Home() {
-  const letters = "Delivering Beyond Boundaries".split("");
+  const words = "Delivering Beyond Boundaries".split(" ");
 
   const container = {
     hidden: { opacity: 0 },
@@ -118,12 +118,16 @@ export function Home() {
                 variants={container}
                 initial="hidden"
                 animate="visible"
-                className="text-6xl xl:text-7xl font-heading font-bold leading-tight mb-6"
+                className="text-5xl xl:text-6xl font-heading font-bold leading-tight mb-6"
               >
-                {letters.map((letter, index) => (
-                  <motion.span variants={child} key={index} className="inline-block">
-                    {letter === " " ? "\u00A0" : letter}
-                  </motion.span>
+                {words.map((word, wi) => (
+                  <span key={wi} className="inline-block whitespace-nowrap mr-[0.25em]">
+                    {word.split("").map((letter, li) => (
+                      <motion.span variants={child} key={li} className="inline-block">
+                        {letter}
+                      </motion.span>
+                    ))}
+                  </span>
                 ))}
               </motion.h1>
 
