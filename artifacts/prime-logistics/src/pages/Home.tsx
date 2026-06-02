@@ -165,40 +165,82 @@ export function Home() {
               </motion.div>
             </div>
 
-            {/* Desktop Right: 3D cube */}
-            <div className="flex justify-center items-center h-[500px] relative">
-              <div className="w-64 h-64 relative" style={{ perspective: "800px", transformStyle: "preserve-3d" }}>
-                
-                {/* Rotating Cube */}
-                <div className="w-full h-full absolute" style={{ transformStyle: "preserve-3d", animation: "rotateCube 15s linear infinite" }}>
-                  <div className="absolute inset-0 bg-secondary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "translateZ(128px)" }}>3PL</div>
-                  <div className="absolute inset-0 bg-primary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateY(180deg) translateZ(128px)" }}>Warehousing</div>
-                  <div className="absolute inset-0 bg-secondary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateY(90deg) translateZ(128px)" }}>Transport</div>
-                  <div className="absolute inset-0 bg-primary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateY(-90deg) translateZ(128px)" }}>Cold Chain</div>
-                  <div className="absolute inset-0 bg-secondary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateX(90deg) translateZ(128px)" }}>Packaging</div>
-                  <div className="absolute inset-0 bg-primary/80 border-2 border-accent/50 backdrop-blur-sm flex items-center justify-center text-xl font-heading font-bold text-white" style={{ transform: "rotateX(-90deg) translateZ(128px)" }}>Fulfillment</div>
-                </div>
+            {/* Desktop Right: 3D image cube */}
+            <div className="flex justify-center items-center h-[520px] relative">
+              {/* Orbit rings — behind the cube */}
+              <div className="absolute top-1/2 left-1/2 w-[420px] h-[420px] -translate-x-1/2 -translate-y-1/2 border border-accent/25 rounded-full pointer-events-none" style={{ animation: "orbit 12s linear infinite" }}></div>
+              <div className="absolute top-1/2 left-1/2 w-[500px] h-[500px] -translate-x-1/2 -translate-y-1/2 border border-white/10 rounded-full pointer-events-none" style={{ animation: "orbit 18s linear infinite reverse" }}></div>
+              <div className="absolute top-1/2 left-1/2 w-[340px] h-[340px] -translate-x-1/2 -translate-y-1/2 border border-accent/10 rounded-full pointer-events-none" style={{ animation: "orbit 8s linear infinite" }}></div>
 
-                {/* Orbit Rings */}
-                <div className="absolute top-1/2 left-1/2 w-96 h-96 -mt-48 -ml-48 border border-accent/30 rounded-full" style={{ animation: "orbit 10s linear infinite" }}></div>
-                <div className="absolute top-1/2 left-1/2 w-[450px] h-[450px] -mt-[225px] -ml-[225px] border border-white/20 rounded-full" style={{ animation: "orbit 15s linear infinite reverse" }}></div>
-                
-                {/* Floating UI Cards */}
-                <div className="absolute -right-20 -top-10 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg shadow-xl" style={{ animation: "float 4s ease-in-out infinite" }}>
-                  <div className="flex items-center space-x-3 mb-2">
-                    <FaCheckCircle className="text-green-400" />
-                    <span className="font-sans font-medium text-sm">Delivery Rate</span>
-                  </div>
-                  <span className="font-heading font-bold text-2xl">99.8%</span>
+              {/* Cube wrapper — perspective applied here */}
+              <div className="w-72 h-72 relative" style={{ perspective: "900px" }}>
+                <div
+                  className="w-full h-full absolute"
+                  style={{ transformStyle: "preserve-3d", animation: "rotateCube 18s linear infinite" }}
+                >
+                  {/* Each face: truck image bg + dark tinted overlay + label */}
+                  {[
+                    { label: "3PL Logistics",    sub: "End-to-end supply chain", transform: "translateZ(144px)",                    tint: "rgba(11,31,58,0.55)" },
+                    { label: "Warehousing",       sub: "Secure & smart storage",  transform: "rotateY(180deg) translateZ(144px)",   tint: "rgba(11,31,58,0.60)" },
+                    { label: "Transportation",    sub: "Nationwide GPS fleet",     transform: "rotateY(90deg) translateZ(144px)",    tint: "rgba(11,31,58,0.55)" },
+                    { label: "Cold Chain",        sub: "Temp-controlled logistics",transform: "rotateY(-90deg) translateZ(144px)",  tint: "rgba(11,31,58,0.60)" },
+                    { label: "Packaging",         sub: "Custom pack solutions",    transform: "rotateX(90deg) translateZ(144px)",    tint: "rgba(11,31,58,0.55)" },
+                    { label: "Pick & Pack",       sub: "Zero-error fulfillment",   transform: "rotateX(-90deg) translateZ(144px)",  tint: "rgba(11,31,58,0.60)" },
+                  ].map(({ label, sub, transform, tint }) => (
+                    <div
+                      key={label}
+                      className="absolute inset-0 overflow-hidden"
+                      style={{
+                        transform,
+                        border: "2px solid rgba(200,146,42,0.55)",
+                        backgroundImage: `url(${truckHeroImg})`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }}
+                    >
+                      {/* Tinted overlay */}
+                      <div className="absolute inset-0" style={{ background: tint }}></div>
+                      {/* Gold accent line at bottom */}
+                      <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: "rgba(200,146,42,0.8)" }}></div>
+                      {/* Content */}
+                      <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+                        <span className="font-heading font-bold text-white text-lg leading-tight drop-shadow-lg">{label}</span>
+                        <span className="font-sans text-[11px] text-white/70 mt-1 leading-tight">{sub}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                
-                <div className="absolute -left-16 bottom-0 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg shadow-xl" style={{ animation: "float 5s ease-in-out infinite 1s" }}>
-                  <div className="flex items-center space-x-3 mb-2">
-                    <FaTruck className="text-accent" />
-                    <span className="font-sans font-medium text-sm">Active Fleet</span>
-                  </div>
-                  <span className="font-heading font-bold text-2xl">250+</span>
+              </div>
+
+              {/* Floating stat cards */}
+              <div
+                className="absolute right-4 top-16 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-3 rounded-xl shadow-2xl"
+                style={{ animation: "float 4s ease-in-out infinite" }}
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <FaCheckCircle className="text-green-400 text-sm" />
+                  <span className="font-sans font-medium text-xs text-white/80">On-Time Rate</span>
                 </div>
+                <span className="font-heading font-bold text-2xl text-white">99.8%</span>
+              </div>
+
+              <div
+                className="absolute left-4 bottom-20 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-3 rounded-xl shadow-2xl"
+                style={{ animation: "float 5s ease-in-out infinite 1.2s" }}
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <FaTruck className="text-accent text-sm" />
+                  <span className="font-sans font-medium text-xs text-white/80">Active Fleet</span>
+                </div>
+                <span className="font-heading font-bold text-2xl text-white">250+</span>
+              </div>
+
+              <div
+                className="absolute right-2 bottom-24 bg-accent/20 backdrop-blur-md border border-accent/30 px-3 py-2 rounded-lg shadow-xl"
+                style={{ animation: "float 3.5s ease-in-out infinite 0.5s" }}
+              >
+                <div className="font-sans text-[10px] text-white/70 mb-0.5">KSA Coverage</div>
+                <div className="font-heading font-bold text-base text-white">Nationwide</div>
               </div>
             </div>
             
