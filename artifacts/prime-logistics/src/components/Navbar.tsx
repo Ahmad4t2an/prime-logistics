@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaBars, FaTimes, FaChevronDown, FaChevronRight, FaTwitter, FaFacebook, FaInstagram, FaYoutube, FaLinkedin } from "react-icons/fa";
+import { FaBars, FaTimes, FaChevronDown, FaChevronRight, FaFacebook, FaInstagram } from "react-icons/fa";
+import { SiTiktok } from "react-icons/si";
 import topLogoPath from "@assets/prime-logos/top-logo.svg";
 import whiteLogoPath from "@assets/prime-logos/white-logo.svg";
 import { services } from "../data/services";
@@ -116,7 +117,7 @@ export function Navbar() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "tween", duration: 0.28 }}
-            className="fixed inset-0 z-40 lg:hidden flex flex-col"
+            className="fixed inset-0 z-[60] lg:hidden flex flex-col"
             style={{ background: "#0B1F3A" }}
           >
             {/* Header: logo + close */}
@@ -216,12 +217,16 @@ export function Navbar() {
               >
                 Get a Quote
               </Link>
-              <div className="flex items-center justify-center gap-5">
-                {[FaTwitter, FaFacebook, FaLinkedin, FaInstagram, FaYoutube].map((Icon, i) => (
-                  <a key={i} href="#" className="text-white/40 hover:text-accent transition-colors" data-testid={`link-mobile-social-${i}`}>
-                    <Icon className="w-4 h-4" />
-                  </a>
-                ))}
+              <div className="flex items-center justify-center gap-6">
+                <a href="https://www.tiktok.com/@prime.logistics0?_r=1&_t=ZS-96rptKSV1Ig" target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-accent transition-colors" data-testid="link-mobile-social-tiktok">
+                  <SiTiktok className="w-4 h-4" />
+                </a>
+                <a href="https://www.instagram.com/primelogistics.sa?igsh=MWR2OXp0M245enkydQ==" target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-accent transition-colors" data-testid="link-mobile-social-instagram">
+                  <FaInstagram className="w-4 h-4" />
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61579349369224" target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-accent transition-colors" data-testid="link-mobile-social-facebook">
+                  <FaFacebook className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </motion.div>
