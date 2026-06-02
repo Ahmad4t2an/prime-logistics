@@ -112,24 +112,54 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "100vh", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-white z-40 overflow-y-auto pt-24 pb-8 px-6 lg:hidden flex flex-col"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 bg-[#F5F7FA] z-40 overflow-y-auto lg:hidden"
+            style={{ paddingTop: "72px" }}
           >
-            <div className="flex flex-col space-y-6 flex-grow">
-              <Link href="/" className="text-2xl font-heading font-bold text-primary" data-testid="link-mobile-nav-home">Home</Link>
-              <Link href="/about" className="text-2xl font-heading font-bold text-primary" data-testid="link-mobile-nav-about">About</Link>
-              
-              <div>
-                <Link href="/services" className="text-2xl font-heading font-bold text-primary inline-block mb-4" data-testid="link-mobile-nav-services">Services</Link>
-                <div className="pl-4 border-l-2 border-accent/30 space-y-4">
+            <div className="px-4 py-4 space-y-3">
+
+              {/* Main links row */}
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { href: "/", label: "Home", testId: "link-mobile-nav-home" },
+                  { href: "/about", label: "About", testId: "link-mobile-nav-about" },
+                  { href: "/clients", label: "Clients", testId: "link-mobile-nav-clients" },
+                  { href: "/leadership", label: "Leadership", testId: "link-mobile-nav-leadership" },
+                ].map(({ href, label, testId }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className={`flex items-center justify-center py-3 rounded-lg border font-sans font-semibold text-sm transition-colors ${
+                      location === href
+                        ? "bg-primary text-white border-primary"
+                        : "bg-white text-primary border-border hover:border-accent hover:text-accent"
+                    }`}
+                    data-testid={testId}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Services section */}
+              <div className="bg-white rounded-xl border border-border overflow-hidden">
+                <Link
+                  href="/services"
+                  className="flex items-center justify-between px-4 py-3 border-b border-border"
+                  data-testid="link-mobile-nav-services"
+                >
+                  <span className="font-heading font-bold text-sm text-primary uppercase tracking-wide">All Services</span>
+                  <span className="text-[10px] font-sans text-muted-foreground bg-accent/10 text-accent px-2 py-0.5 rounded-full font-medium">7 Services</span>
+                </Link>
+                <div className="grid grid-cols-2 gap-px bg-border">
                   {services.map((service) => (
-                    <Link 
-                      key={service.slug} 
+                    <Link
+                      key={service.slug}
                       href={`/services/${service.slug}`}
-                      className="block text-lg text-gray-600 font-sans"
+                      className="bg-white px-3 py-2.5 text-xs font-sans font-medium text-gray-700 hover:bg-accent/5 hover:text-accent transition-colors leading-snug"
                       data-testid={`link-mobile-nav-service-${service.slug}`}
                     >
                       {service.name}
@@ -138,18 +168,22 @@ export function Navbar() {
                 </div>
               </div>
 
-              <Link href="/clients" className="text-2xl font-heading font-bold text-primary" data-testid="link-mobile-nav-clients">Clients</Link>
-              <Link href="/contact" className="text-2xl font-heading font-bold text-primary" data-testid="link-mobile-nav-contact">Contact</Link>
-            </div>
-            
-            <div className="mt-8 pt-8 border-t border-gray-200">
-              <Link 
-                href="/contact" 
-                className="block w-full text-center bg-accent text-white px-6 py-4 rounded text-lg font-bold font-sans"
+              {/* CTA */}
+              <Link
+                href="/contact"
+                className="flex items-center justify-center w-full py-3.5 bg-accent text-white rounded-lg font-sans font-bold text-sm hover:bg-accent/90 transition-colors"
                 data-testid="button-mobile-nav-quote"
               >
-                Get a Quote
+                Get a Quote — Contact Us
               </Link>
+
+              {/* Contact info */}
+              <div className="flex items-center justify-center gap-1 py-1">
+                <span className="text-xs font-sans text-muted-foreground">+966 59 347 9273</span>
+                <span className="text-muted-foreground/40 text-xs">·</span>
+                <span className="text-xs font-sans text-muted-foreground">info@primelogisticksa.com</span>
+              </div>
+
             </div>
           </motion.div>
         )}
