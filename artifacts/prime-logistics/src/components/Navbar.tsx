@@ -30,6 +30,18 @@ export function Navbar() {
     setServicesDropdownOpen(false);
   }, [location]);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const navClasses = `fixed top-0 w-full z-50 transition-all duration-300 ${
     scrolled
       ? "bg-white/90 backdrop-blur-md shadow-sm py-4"

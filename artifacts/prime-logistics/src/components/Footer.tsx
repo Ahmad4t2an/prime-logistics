@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { SiTiktok } from "react-icons/si";
 import whiteLogoPath from "@assets/prime-logos/white-logo.svg";
 import { services } from "../data/services";
 
@@ -18,17 +19,14 @@ export function Footer() {
               Prime Logistics — Redefining logistics with precision, performance, and professionalism.
             </p>
             <div className="flex items-center space-x-4">
-              <a href="#" className="text-gray-400 hover:text-accent transition-colors" data-testid="link-social-facebook" aria-label="Facebook">
-                <FaFacebook className="w-5 h-5" />
+              <a href="https://www.tiktok.com/@prime.logistics0?_r=1&_t=ZS-96rptKSV1Ig" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-accent transition-colors" data-testid="link-social-tiktok" aria-label="TikTok">
+                <SiTiktok className="w-5 h-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-accent transition-colors" data-testid="link-social-twitter" aria-label="Twitter">
-                <FaTwitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-accent transition-colors" data-testid="link-social-linkedin" aria-label="LinkedIn">
-                <FaLinkedin className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-accent transition-colors" data-testid="link-social-instagram" aria-label="Instagram">
+              <a href="https://www.instagram.com/primelogistics.sa?igsh=MWR2OXp0M245enkydQ==" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-accent transition-colors" data-testid="link-social-instagram" aria-label="Instagram">
                 <FaInstagram className="w-5 h-5" />
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61579349369224" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-accent transition-colors" data-testid="link-social-facebook" aria-label="Facebook">
+                <FaFacebook className="w-5 h-5" />
               </a>
             </div>
           </div>
