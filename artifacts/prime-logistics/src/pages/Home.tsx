@@ -69,12 +69,12 @@ export function Home() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.4 }}
-            className="flex gap-3 mb-8"
+            className="flex gap-2 mb-8 self-start"
           >
-            <Link href="/services" className="bg-accent text-white px-5 py-3 rounded font-bold font-sans text-sm text-center hover:bg-accent/90 transition-colors flex-1" data-testid="btn-hero-explore-mobile">
+            <Link href="/services" className="bg-accent text-white px-4 py-2 rounded font-bold font-sans text-xs text-center hover:bg-accent/90 transition-colors" data-testid="btn-hero-explore-mobile">
               Our Services
             </Link>
-            <Link href="/contact" className="border border-white/40 text-white px-5 py-3 rounded font-bold font-sans text-sm text-center hover:bg-white/10 transition-colors flex-1 backdrop-blur-sm" data-testid="btn-hero-quote-mobile">
+            <Link href="/contact" className="border border-white/40 text-white px-4 py-2 rounded font-bold font-sans text-xs text-center hover:bg-white/10 transition-colors backdrop-blur-sm" data-testid="btn-hero-quote-mobile">
               Get a Quote
             </Link>
           </motion.div>
