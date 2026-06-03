@@ -44,7 +44,7 @@ export function Clients() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
             {clients.map((clientImg, index) => (
               <AnimatedSection key={index} delay={index * 0.05}>
-                <div className="bg-white border border-border rounded-xl p-8 aspect-square flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-accent/20 hover:border-accent group">
+                <div className="bg-white border border-border rounded-xl p-4 sm:p-6 md:p-8 aspect-square flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-accent/20 hover:border-accent group">
                   <img 
                     src={clientImg} 
                     alt={`Client ${index + 1}`} 
