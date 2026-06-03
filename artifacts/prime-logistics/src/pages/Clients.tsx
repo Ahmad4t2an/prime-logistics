@@ -48,7 +48,7 @@ export function Clients() {
                   <img 
                     src={clientImg} 
                     alt={`Client ${index + 1}`} 
-                    className="max-w-full max-h-full object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+                    className="max-w-full max-h-full object-contain transition-all duration-300 md:grayscale md:opacity-70 group-hover:grayscale-0 group-hover:opacity-100"
                   />
                 </div>
               </AnimatedSection>
